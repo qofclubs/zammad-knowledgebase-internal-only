@@ -1,0 +1,4 @@
+# build output: attach to GitHub releases instead of committing
+*.zpm
+__pycache__/
+.DS_Store

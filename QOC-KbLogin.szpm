@@ -1,0 +1,19 @@
+{
+  "name": "QOC-KbLogin",
+  "version": "1.0.0",
+  "vendor": "Queen of Clubs",
+  "license": "MIT",
+  "url": "https://zammad.org",
+  "description": [
+    {
+      "language": "en",
+      "text": "Requires a logged-in user for every knowledge base read: the /help site, the KB search API and KB attachments. Tested with Zammad 7.3.1."
+    }
+  ],
+  "files": [
+    {
+      "location": "config/initializers/qoc_kb_login.rb",
+      "permission": 644
+    }
+  ]
+}
