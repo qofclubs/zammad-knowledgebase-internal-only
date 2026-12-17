@@ -37,11 +37,7 @@ The first step alone isn't enough: the `/help` pages and the search API read pub
 
 ## Installation
 
-1. Build the package (Python 3, standard library only):
-   ```bash
-   ./build.py
-   ```
-   This writes `QOC-KbLogin-<version>.zpm`.
+1. Download `QOC-KbLogin-<version>.zpm` from the [latest release](https://github.com/qofclubs/zammad-knowledgebase-internal-only/releases/latest), or build it yourself with `./build.py` (Python 3, standard library only).
 2. In Zammad, go to **Admin > System > Packages** and upload the `.zpm`.
 3. Restart Zammad so the initializer loads. On a package (deb/rpm) install:
    ```bash
@@ -95,8 +91,17 @@ This package changes Zammad's internal classes and controllers, so a Zammad rele
 | `QOC-KbLogin.szpm` | Package manifest: name, version, files |
 | `build.py` | Builds the installable `.zpm` from the manifest and `src/` |
 | `smoke-test.sh` | Checks a live Zammad from outside, without logging in |
+| `.github/workflows/release.yml` | Builds the `.zpm` and publishes the GitHub release when a version tag is pushed |
 
-To release a new version, bump `version` in `QOC-KbLogin.szpm`, run `./build.py`, and attach the `.zpm` to the GitHub release. Zammad refuses to install a version that's the same as, or older than, the one already installed.
+## Releasing
+
+1. Bump `version` in `QOC-KbLogin.szpm` and commit. Zammad refuses to install a version that's the same as, or older than, the one already installed.
+2. Tag the commit with the same version, without a `v` prefix, and push the tag:
+   ```bash
+   git tag -a 1.0.1 -m "1.0.1"
+   git push origin 1.0.1
+   ```
+3. The Release workflow checks that the tag matches the version, builds `QOC-KbLogin-<version>.zpm`, and publishes a GitHub release with the file attached and notes generated from the commits.
 
 ## Security
 
